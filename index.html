@@ -3,20 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo | João Caetano Pimentel de Oliveira</title>
+    <title>Currículo | João Caetano</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Slate & Indigo -->
-    <!-- Application Structure Plan: A single-page application with vertical scrolling and a sticky navigation bar for easy access to key sections (Início, Experiência, Competências, Formação, Contato). The core is an interactive timeline for professional experience, allowing users to expand details for each role. A radar chart provides a quick visual summary of core skills, complemented by a detailed grid. This structure transforms the static CV into an engaging narrative, guiding the user through the candidate's career path and skill set in a more intuitive and memorable way than a traditional document. -->
-    <!-- Visualization & Content Choices: 
-        - Report Info: Professional Experience -> Goal: Show change over time -> Viz/Presentation: Interactive vertical timeline -> Interaction: Click to expand details -> Justification: More engaging and less cluttered than a long text block -> Library/Method: HTML/Tailwind/JS.
-        - Report Info: Technical Skills -> Goal: Compare & Organize -> Viz/Presentation: Radar Chart for high-level skill areas & Tag Grid for details -> Interaction: Hover tooltips on chart, visual grouping in grid -> Justification: The radar chart offers a quick, memorable snapshot of the candidate's profile (Dev + PM), while the grid provides comprehensive details -> Library/Method: Chart.js (Canvas) for chart, HTML/Tailwind for grid.
-        - Report Info: Navigation -> Goal: Organize & Explore -> Viz/Presentation: Sticky navigation bar -> Interaction: Smooth scroll to section -> Justification: Provides clear, persistent orientation and access -> Library/Method: HTML/Tailwind/JS.
-    -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -39,7 +31,7 @@
             content: '';
             position: absolute;
             width: 2px;
-            background-color: #e2e8f0;
+            background-color: #334155; /* slate-700 */
             top: 2rem;
             bottom: -2rem;
             left: 1.25rem;
@@ -52,104 +44,137 @@
             height: 1rem;
             width: 1rem;
             transform: translateX(-50%);
-            background-color: white;
+            background-color: #818cf8; /* indigo-400 */
             border-radius: 9999px;
-            border-width: 2px;
+            border: 2px solid #0f172a; /* slate-900 */
+        }
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="bg-slate-900 text-slate-300">
 
-    <header id="navbar" class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
-        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
-            <a href="#inicio" class="text-xl font-bold text-indigo-600">João Caetano</a>
-            <div class="hidden md:flex space-x-6">
-                <a href="#experiencia" class="text-slate-600 hover:text-indigo-600 transition duration-300">Experiência</a>
-                <a href="#competencias" class="text-slate-600 hover:text-indigo-600 transition duration-300">Competências</a>
-                <a href="#formacao" class="text-slate-600 hover:text-indigo-600 transition duration-300">Formação</a>
-                <a href="#contato" class="text-slate-600 hover:text-indigo-600 transition duration-300">Contato</a>
+    <header id="navbar" class="bg-slate-900/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800 shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-xl font-bold text-indigo-400 flex items-center gap-2 hover:text-indigo-300 transition-colors">
+                <!-- Laptop Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                João Caetano
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#experiencia" class="hover:text-indigo-400 transition duration-300">Experiência</a>
+                <a href="#competencias" class="hover:text-indigo-400 transition duration-300">Competências</a>
+                <a href="#formacao" class="hover:text-indigo-400 transition duration-300">Formação</a>
+                <a href="#contato" class="hover:text-indigo-400 transition duration-300">Contato</a>
             </div>
-            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100">
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-slate-400 hover:bg-slate-800 hover:text-indigo-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
                 </svg>
             </button>
         </nav>
-        <div id="mobile-menu" class="hidden md:hidden bg-white">
-            <a href="#experiencia" class="block py-2 px-6 text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Experiência</a>
-            <a href="#competencias" class="block py-2 px-6 text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Competências</a>
-            <a href="#formacao" class="block py-2 px-6 text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Formação</a>
-            <a href="#contato" class="block py-2 px-6 text-slate-600 hover:bg-slate-50 hover:text-indigo-600">Contato</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-t border-slate-700">
+            <a href="#experiencia" class="block py-3 px-6 text-slate-300 hover:bg-slate-700 hover:text-indigo-400">Experiência</a>
+            <a href="#competencias" class="block py-3 px-6 text-slate-300 hover:bg-slate-700 hover:text-indigo-400">Competências</a>
+            <a href="#formacao" class="block py-3 px-6 text-slate-300 hover:bg-slate-700 hover:text-indigo-400">Formação</a>
+            <a href="#contato" class="block py-3 px-6 text-slate-300 hover:bg-slate-700 hover:text-indigo-400">Contato</a>
         </div>
     </header>
 
     <main class="container mx-auto px-6">
         
-        <section id="inicio" class="py-20 md:py-32 text-center">
-            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-4">João Caetano P. de Oliveira</h1>
-            <p class="text-xl md:text-2xl text-indigo-600 font-medium mb-6">Desenvolvedor Full Stack & Gerente de Projetos</p>
-            <p class="max-w-3xl mx-auto text-slate-600 mb-8">
-                Sólida experiência em C#, SQL Server, ASP.NET e APIs REST. Histórico no desenvolvimento de sistemas, integrações com IA e gestão de projetos ágeis, unindo visão técnica e organizacional para entregar soluções eficientes e escaláveis.
+        <section id="inicio" class="py-24 md:py-32 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 tracking-tight">João Caetano P. de Oliveira</h1>
+            <h2 class="text-xl md:text-2xl text-indigo-400 font-medium mb-8">Desenvolvedor Full Stack & Gerente de Projetos</h2>
+            
+            <p class="max-w-3xl mx-auto text-slate-400 mb-10 text-lg leading-relaxed">
+                Sólida experiência em <span class="text-slate-200 font-semibold">C#, SQL Server, ASP.NET</span> e APIs REST. Histórico comprovado no desenvolvimento de sistemas, integrações com IA e gestão de projetos ágeis, unindo visão técnica e organizacional para entregar soluções eficientes e escaláveis.
             </p>
-            <div class="flex justify-center items-center space-x-4">
-                <a href="https://www.linkedin.com/in/jo%C3%A3o-caetano-pimentel-de-oliveira-325152248" target="_blank" class="text-slate-500 hover:text-indigo-600 transition duration-300">
+
+            <div class="flex justify-center items-center space-x-6">
+                <a href="https://www.linkedin.com/in/jo%C3%A3o-caetano-pimentel-de-oliveira-325152248" target="_blank" class="text-slate-500 hover:text-indigo-400 transition duration-300 transform hover:-translate-y-1">
                     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
                 </a>
-                <a href="https://github.com/Caetanopo" target="_blank" class="text-slate-500 hover:text-indigo-600 transition duration-300">
+                <a href="https://github.com/Caetanopo" target="_blank" class="text-slate-500 hover:text-indigo-400 transition duration-300 transform hover:-translate-y-1">
                     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
                 </a>
             </div>
         </section>
 
         <section id="experiencia" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Jornada Profissional</h2>
-                <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Uma linha do tempo da minha carreira, destacando os principais projetos e responsabilidades em cada função.</p>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Jornada Profissional</h2>
+                <div class="h-1 w-20 bg-indigo-500 mx-auto mt-4 rounded-full"></div>
             </div>
-            <div id="timeline-container" class="relative max-w-3xl mx-auto">
+            <div id="timeline-container" class="relative max-w-3xl mx-auto pl-4 md:pl-0">
             </div>
         </section>
 
-        <section id="competencias" class="py-20 bg-white rounded-2xl shadow-lg">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Competências Técnicas</h2>
-                <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Visão geral das minhas habilidades, desde o desenvolvimento de software até a gestão de projetos.</p>
+        <section id="competencias" class="py-20 bg-slate-800/50 rounded-3xl my-10 border border-slate-700/50">
+            <div class="text-center mb-16 px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Competências Técnicas</h2>
+                <p class="mt-4 text-slate-400">Minhas principais áreas de domínio e ferramentas.</p>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-6 md:px-12">
                 <div class="chart-container">
                     <canvas id="skillsChart"></canvas>
                 </div>
-                <div id="skills-grid" class="space-y-6">
+                <div id="skills-grid" class="space-y-8">
                 </div>
             </div>
         </section>
 
         <section id="formacao" class="py-20">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Formação e Certificados</h2>
-                <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Minha base educacional e os cursos que moldaram meu conhecimento técnico.</p>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Formação e Certificados</h2>
+                <div class="h-1 w-20 bg-indigo-500 mx-auto mt-4 rounded-full"></div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="font-bold text-xl text-slate-800">Formação Acadêmica</h3>
-                    <div class="mt-4 space-y-4">
-                        <div>
-                            <p class="font-semibold">Análise e Desenvolvimento de Sistemas – Em andamento</p>
-                            <p class="text-slate-600">Anhanguera Educacional – Passo Fundo, RS</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto px-4">
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-indigo-500/50 transition duration-300 shadow-lg">
+                    <h3 class="font-bold text-2xl text-indigo-400 mb-6 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /></svg>
+                        Acadêmico
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-slate-600 pl-4">
+                            <p class="font-bold text-lg text-white">Análise e Desenvolvimento de Sistemas</p>
+                            <p class="text-indigo-300 text-sm mb-1">Em andamento</p>
+                            <p class="text-slate-400">Anhanguera Educacional – Passo Fundo, RS</p>
                         </div>
-                        <div>
-                            <p class="font-semibold">Ensino Médio Completo</p>
-                            <p class="text-slate-600">CECY Leite Costa – Passo Fundo, RS</p>
+                        <div class="border-l-2 border-slate-600 pl-4">
+                            <p class="font-bold text-lg text-white">Ensino Médio Completo</p>
+                            <p class="text-slate-400">CECY Leite Costa – Passo Fundo, RS</p>
                         </div>
                     </div>
                 </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="font-bold text-xl text-slate-800">Cursos e Certificações</h3>
-                    <ul class="mt-4 space-y-2 list-disc list-inside text-slate-600">
-                        <li>C# Completo – Udemy</li>
-                        <li>SQL Completo (SQL Server) – Udemy</li>
-                        <li>ASP.NET com MVC, LINQ e Lambda – Udemy</li>
-                        <li>Robótica básica, Informática básica e avançada – IMED</li>
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-indigo-500/50 transition duration-300 shadow-lg">
+                    <h3 class="font-bold text-2xl text-indigo-400 mb-6 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        Cursos
+                    </h3>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> C# Completo – Udemy</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> SQL Completo (SQL Server) – Udemy</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> ASP.NET com MVC, LINQ e Lambda</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> Robótica básica, Informática – IMED</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> Informática Avançada – IMED</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> Dashboards & Indicadores BI – Udemy</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> Automações com IA – Udemy</li>
+                        <li class="flex items-center"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-3"></span> Bitrix24 básico</li>
                     </ul>
                 </div>
             </div>
@@ -157,21 +182,21 @@
 
     </main>
     
-    <footer id="contato" class="bg-slate-800 text-white">
+    <footer id="contato" class="bg-slate-950 border-t border-slate-800 mt-12">
         <div class="container mx-auto px-6 py-12 text-center">
-            <h2 class="text-3xl font-bold mb-4">Vamos Conversar?</h2>
-            <p class="max-w-2xl mx-auto text-slate-300 mb-6">
-                Estou sempre aberto a novas oportunidades e desafios. Se você tem um projeto em mente ou acredita que minhas habilidades podem agregar valor à sua equipe, entre em contato.
+            <h2 class="text-2xl font-bold text-white mb-6">Vamos Conversar?</h2>
+            <p class="max-w-2xl mx-auto text-slate-400 mb-8">
+                Estou disponível para novos projetos e oportunidades. Entre em contato para discutirmos como posso contribuir com sua equipe.
             </p>
-            <p class="text-lg font-medium text-indigo-300 mb-2">joaocaetanopoliveira@gmail.com</p>
-            <p class="text-lg font-medium text-slate-300">(54) 9 9167-8057</p>
-            <div class="mt-8 flex justify-center items-center space-x-4">
-                <a href="https://www.linkedin.com/in/jo%C3%A3o-caetano-pimentel-de-oliveira-325152248" target="_blank" class="text-slate-300 hover:text-white transition duration-300">
-                     <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
-                </a>
-                <a href="https://github.com/Caetanopo" target="_blank" class="text-slate-300 hover:text-white transition duration-300">
-                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
-                </a>
+            <a href="mailto:joaocaetanopoliveira@gmail.com" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-8 py-3 rounded-full transition duration-300 mb-8 shadow-lg hover:shadow-indigo-500/25">
+                Enviar E-mail
+            </a>
+            <div class="text-slate-500">
+                <p class="font-medium text-slate-400">joaocaetanopoliveira@gmail.com</p>
+                <p>(54) 9 9167-8057</p>
+            </div>
+            <div class="mt-12 text-sm text-slate-600">
+                &copy; 2025 João Caetano Pimentel de Oliveira.
             </div>
         </div>
     </footer>
@@ -196,7 +221,18 @@
                 });
             });
 
+            // Dados da Timeline - Incluindo o texto solicitado como "Atualmente"
             const timelineData = [
+                {
+                    role: 'Gerente de Projetos, Analista & Desenvolvedor Full Stack',
+                    company: 'Autônomo',
+                    period: 'Atualmente',
+                    tasks: [
+                        'Liderança técnica na arquitetura e sustentação de sistemas corporativos (ERPs) e integrações via APIs.',
+                        'Desenvolvimento de automações estratégicas e Dashboards de BI para otimização de processos e tomada de decisão.',
+                        'Atuação hands-on com C#, .NET, SQL Server e Low-Code, garantindo inovação e estabilidade operacional.'
+                    ]
+                },
                 {
                     role: 'Gerente de Projetos e Desenvolvedor Full Stack',
                     company: 'ContabX',
@@ -238,15 +274,17 @@
             ];
 
             const timelineContainer = document.getElementById('timeline-container');
-            timelineData.forEach(item => {
+            timelineData.forEach((item, index) => {
                 const div = document.createElement('div');
-                div.className = 'relative pl-10 pb-8 timeline-item';
+                div.className = 'relative pl-10 pb-12 timeline-item group';
                 div.innerHTML = `
-                    <div class="timeline-dot border-slate-300"></div>
-                    <p class="text-sm text-slate-500">${item.period}</p>
-                    <h3 class="font-bold text-xl mt-1">${item.role}</h3>
-                    <p class="text-indigo-600 font-semibold">${item.company}</p>
-                    <div class="mt-2 text-slate-600 space-y-2">
+                    <div class="timeline-dot transition duration-300 shadow-md shadow-indigo-500/20 group-hover:bg-indigo-500 group-hover:border-indigo-400"></div>
+                    <span class="inline-block px-3 py-1 mb-2 text-xs font-semibold tracking-wider text-indigo-300 uppercase bg-indigo-900/30 rounded-full border border-indigo-500/20">
+                        ${item.period}
+                    </span>
+                    <h3 class="font-bold text-xl text-white mt-1 group-hover:text-indigo-400 transition duration-300">${item.role}</h3>
+                    <p class="text-indigo-300 font-medium mb-3">${item.company}</p>
+                    <div class="text-slate-400 text-sm space-y-2 leading-relaxed">
                         ${item.tasks.map(task => `<p>• ${task}</p>`).join('')}
                     </div>
                 `;
@@ -254,22 +292,20 @@
             });
             
             const skillsData = {
-                'Linguagens e Frameworks': ['C#', 'VB.NET', 'ASP.NET (Web Forms, MVC)', 'LINQ', 'Entity Framework', 'Bootstrap', 'Sass', 'JavaScript', 'Gulp.js', 'SignalR'],
-                'Bancos de Dados': ['SQL Server', 'SQLite'],
-                'Integrações e APIs': ['REST', 'Google Charts', 'Automações com IA'],
-                'Metodologias': ['SCRUM', 'Kanban'],
-                'Ferramentas': ['Visual Studio', 'TFS', 'Plataformas Low Code', 'Make (Integromat)']
+                'Linguagens & Frameworks': ['JavaScript', 'VB.NET', '.NET Core', 'ASP.NET MVC', 'Entity Framework', 'LINQ', 'C#', 'Bootstrap'],
+                'Dados & Ferramentas': ['SQL Server', 'SQLite', 'Visual Studio', 'Git/TFS', 'REST APIs', 'Low-Code', 'Make', 'Google Charts', 'Bitrix24'],
+                'Metodologias': ['SCRUM', 'Kanban', 'Liderança Ágil', 'Gestão de Projetos']
             };
 
             const skillsGrid = document.getElementById('skills-grid');
             for (const category in skillsData) {
                 const categoryDiv = document.createElement('div');
-                categoryDiv.innerHTML = `<h4 class="font-bold text-lg mb-2 text-slate-800">${category}</h4>`;
+                categoryDiv.innerHTML = `<h4 class="font-bold text-lg mb-4 text-white border-b border-slate-700 pb-2">${category}</h4>`;
                 const tagsDiv = document.createElement('div');
                 tagsDiv.className = 'flex flex-wrap gap-2';
                 skillsData[category].forEach(skill => {
                     const tag = document.createElement('span');
-                    tag.className = 'bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded-full';
+                    tag.className = 'text-sm font-medium text-indigo-200 bg-indigo-900/40 px-3 py-1.5 rounded-md border border-indigo-500/20 hover:border-indigo-500/50 transition cursor-default';
                     tag.textContent = skill;
                     tagsDiv.appendChild(tag);
                 });
@@ -277,36 +313,37 @@
                 skillsGrid.appendChild(categoryDiv);
             }
 
+            // Radar Chart Configuration for Professional Dark Mode
             const ctx = document.getElementById('skillsChart').getContext('2d');
             new Chart(ctx, {
                 type: 'radar',
                 data: {
-                    labels: ['Backend (C#/.NET)', 'Frontend (JS/CSS)', 'Bancos de Dados (SQL)', 'Gestão Ágil', 'APIs & Integrações'],
+                    labels: ['Backend (C#/.NET)', 'Frontend', 'SQL / Dados', 'Gestão / Agile', 'APIs / Integração'],
                     datasets: [{
                         label: 'Nível de Experiência',
-                        data: [9, 7, 8, 8, 9],
-                        backgroundColor: 'rgba(79, 70, 229, 0.2)',
-                        borderColor: 'rgba(79, 70, 229, 1)',
+                        data: [9.5, 7, 8.5, 9, 9],
+                        backgroundColor: 'rgba(99, 102, 241, 0.25)', // Indigo-500 with opacity
+                        borderColor: '#818cf8', // Indigo-400
                         borderWidth: 2,
-                        pointBackgroundColor: 'rgba(79, 70, 229, 1)',
-                        pointBorderColor: '#fff',
+                        pointBackgroundColor: '#818cf8',
+                        pointBorderColor: '#0f172a',
                         pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: 'rgba(79, 70, 229, 1)'
+                        pointHoverBorderColor: '#818cf8'
                     }]
                 },
                 options: {
                     maintainAspectRatio: false,
                     scales: {
                         r: {
-                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                            angleLines: { color: 'rgba(148, 163, 184, 0.1)' },
+                            grid: { color: 'rgba(148, 163, 184, 0.1)' },
                             pointLabels: { 
-                                font: { size: 12, weight: 'bold' },
-                                color: '#334155'
+                                font: { family: "'Inter', sans-serif", size: 12, weight: '600' },
+                                color: '#94a3b8' // Slate 400
                             },
                             ticks: {
                                 backdropColor: 'transparent',
-                                color: '#64748b',
+                                display: false, // Clean look
                                 stepSize: 2
                             },
                             suggestedMin: 0,
@@ -314,20 +351,19 @@
                         }
                     },
                     plugins: {
-                        legend: {
-                            display: false
-                        },
+                        legend: { display: false },
                         tooltip: {
+                            backgroundColor: '#1e293b',
+                            titleColor: '#818cf8',
+                            bodyColor: '#e2e8f0',
+                            bodyFont: { family: "'Inter', sans-serif" },
+                            padding: 12,
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            displayColors: false,
                             callbacks: {
                                 label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    if (context.parsed.r !== null) {
-                                        label += context.parsed.r;
-                                    }
-                                    return label;
+                                    return context.raw + ' / 10';
                                 }
                             }
                         }
